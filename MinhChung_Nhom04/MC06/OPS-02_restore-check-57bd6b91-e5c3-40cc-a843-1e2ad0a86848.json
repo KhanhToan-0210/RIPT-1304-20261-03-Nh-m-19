@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "time": "2026-11-18T11:12:04.101Z",
+  "source": "A",
+  "target": "B",
+  "sourceDatabase": "shoponline_check_c2a_a_r_1795000150418_7652da",
+  "restoredDatabase": "shoponline_check_c2a_b_r_1795000320699_e495df",
+  "snapshotId": "snapshot-16fb7e69-9f09-46e1-9e4e-aa1b4849942e",
+  "dump": {
+    "bytes": 24555,
+    "encoding": "UTF-8",
+    "sha256": "3f049c807adfd2e80a1a88a8e49815e051d0a8381157401f1580ab938ce200dc"
+  },
+  "targetFence": {
+    "uuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+    "epoch": "4",
+    "database": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+    "readOnly": 1,
+    "gateEnabled": 0,
+    "superReadOnly": 1,
+    "lockedAccounts": 1,
+    "writerSessions": 0,
+    "unlockedAccounts": 0,
+    "writerTransactions": 0,
+    "verifiedAt": "2026-11-18T11:11:58.972Z"
+  },
+  "comparison": {
+    "schemaSha256": "b2379d697a97235cffe211254414b69a1a1bdae51235e4769eaf628cacbf649f",
+    "businessSha256": "09deb29c5a5e1535fe96bc5b3e1a1a8c223ef99a762394486848a51c3a88487a",
+    "counts": {
+      "products": 30,
+      "orders": 17,
+      "order_items": 18,
+      "runtime_write_receipts": 14
+    }
+  },
+  "servingDatabaseChanged": false
+}

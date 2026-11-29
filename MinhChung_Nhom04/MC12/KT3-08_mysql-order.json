@@ -1,0 +1,42 @@
+{
+  "time": "2026-11-18T11:09:50.433Z",
+  "node": "A",
+  "database": "shoponline_check_c2a_a_r_1795000150418_7652da",
+  "order": {
+    "id": "567799c9-dc0a-4fb4-b821-90f737fa458f",
+    "total": "250000.00",
+    "status": "Chờ xác nhận",
+    "createdAt": "2026-11-18 11:09:47",
+    "customerName": "KT3 TEST 20261118",
+    "customerPhone": "0900000000",
+    "customerAddress": "Địa chỉ kiểm thử ShopOnline"
+  },
+  "items": [
+    {
+      "id": 18,
+      "name": "KT3 ShopOnline TEST 7996e0b7",
+      "price": "125000.00",
+      "orderId": "567799c9-dc0a-4fb4-b821-90f737fa458f",
+      "quantity": 2,
+      "productId": 34
+    }
+  ],
+  "stocks": [
+    {
+      "id": 34,
+      "name": "KT3 ShopOnline TEST 7996e0b7",
+      "price": "125000.00",
+      "stock": 8
+    }
+  ],
+  "receipts": [
+    {
+      "key": "9e540561-386f-42f1-9d03-376851f3e390",
+      "hash": "72109026149d2164db9fd4adcadc966e1d9dc2d8ecfd7fbd37deb9b6c76d7ddc",
+      "node": "A",
+      "epoch": "5",
+      "state": "COMMITTED",
+      "status": 201
+    }
+  ]
+}

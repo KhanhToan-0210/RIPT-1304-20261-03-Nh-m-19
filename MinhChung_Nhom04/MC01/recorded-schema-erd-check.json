@@ -1,0 +1,608 @@
+{
+  "status": "PASS",
+  "kind": "offline artifact validation",
+  "checkedAt": "2026-11-18T12:30:11.521Z",
+  "source": "MC04/KT2-04_KT2-frozen-manifest.json",
+  "sourceSha256": "4921c6a0898c3e2a78b3d192ab2d49f7329d5f008f25d21e83dedbcbeaeef7dc",
+  "database": "shoponline_check_c2a_a_r_1794998788002_8f4457",
+  "schema": {
+    "products": {
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "int",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "auto_increment",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "name",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(255)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "price",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_DEFAULT": "0.00",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "decimal(15,2)",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "image",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "YES",
+          "COLUMN_TYPE": "varchar(500)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "stock",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_DEFAULT": "0",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "int",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "description",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "YES",
+          "COLUMN_TYPE": "text",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "created_at",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "timestamp",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "DEFAULT_GENERATED",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "updated_at",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "timestamp",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        }
+      ],
+      "indexes": [
+        {
+          "INDEX_NAME": "idx_products_name",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "name",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        },
+        {
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        }
+      ],
+      "foreignKeys": [],
+      "checks": [
+        {
+          "CONSTRAINT_NAME": "chk_product_price",
+          "CHECK_CLAUSE": "(`price` >= 0)",
+          "ENFORCED": "YES"
+        },
+        {
+          "CONSTRAINT_NAME": "chk_product_stock",
+          "CHECK_CLAUSE": "(`stock` >= 0)",
+          "ENFORCED": "YES"
+        }
+      ],
+      "properties": [
+        {
+          "ENGINE": "InnoDB",
+          "ROW_FORMAT": "Dynamic",
+          "TABLE_COLLATION": "utf8mb4_unicode_ci",
+          "AUTO_INCREMENT": "33",
+          "CREATE_OPTIONS": "",
+          "TABLE_COMMENT": ""
+        }
+      ]
+    },
+    "orders": {
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(50)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "customer_name",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(255)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "customer_phone",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(50)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "customer_address",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "text",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "total_price",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_DEFAULT": "0.00",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "decimal(15,2)",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "status",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_DEFAULT": "Chờ xác nhận",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(50)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "created_at",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_DEFAULT": "CURRENT_TIMESTAMP",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "timestamp",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "DEFAULT_GENERATED",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        }
+      ],
+      "indexes": [
+        {
+          "INDEX_NAME": "idx_orders_created",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "created_at",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        },
+        {
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        }
+      ],
+      "foreignKeys": [],
+      "checks": [
+        {
+          "CONSTRAINT_NAME": "chk_order_total",
+          "CHECK_CLAUSE": "(`total_price` >= 0)",
+          "ENFORCED": "YES"
+        }
+      ],
+      "properties": [
+        {
+          "ENGINE": "InnoDB",
+          "ROW_FORMAT": "Dynamic",
+          "TABLE_COLLATION": "utf8mb4_unicode_ci",
+          "AUTO_INCREMENT": null,
+          "CREATE_OPTIONS": "",
+          "TABLE_COMMENT": ""
+        }
+      ]
+    },
+    "order_items": {
+      "columns": [
+        {
+          "COLUMN_NAME": "id",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "int",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "auto_increment",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "order_id",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(50)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "product_id",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "int",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "product_name",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "varchar(255)",
+          "CHARACTER_SET_NAME": "utf8mb4",
+          "COLLATION_NAME": "utf8mb4_unicode_ci",
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "price",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_DEFAULT": null,
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "decimal(15,2)",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        },
+        {
+          "COLUMN_NAME": "quantity",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_DEFAULT": "1",
+          "IS_NULLABLE": "NO",
+          "COLUMN_TYPE": "int",
+          "CHARACTER_SET_NAME": null,
+          "COLLATION_NAME": null,
+          "EXTRA": "",
+          "GENERATION_EXPRESSION": "",
+          "COLUMN_COMMENT": ""
+        }
+      ],
+      "indexes": [
+        {
+          "INDEX_NAME": "fk_order_items_order",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "order_id",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        },
+        {
+          "INDEX_NAME": "fk_order_items_product",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "product_id",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        },
+        {
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "COLLATION": "A",
+          "SUB_PART": null,
+          "NULLABLE": "",
+          "INDEX_TYPE": "BTREE",
+          "EXPRESSION": null,
+          "IS_VISIBLE": "YES"
+        }
+      ],
+      "foreignKeys": [
+        {
+          "CONSTRAINT_NAME": "fk_order_items_order",
+          "COLUMN_NAME": "order_id",
+          "ORDINAL_POSITION": 1,
+          "POSITION_IN_UNIQUE_CONSTRAINT": 1,
+          "REFERENCED_TABLE_NAME": "orders",
+          "REFERENCED_COLUMN_NAME": "id",
+          "REFERENCES_LOCAL_DATABASE": 1,
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "CASCADE",
+          "MATCH_OPTION": "NONE"
+        },
+        {
+          "CONSTRAINT_NAME": "fk_order_items_product",
+          "COLUMN_NAME": "product_id",
+          "ORDINAL_POSITION": 1,
+          "POSITION_IN_UNIQUE_CONSTRAINT": 1,
+          "REFERENCED_TABLE_NAME": "products",
+          "REFERENCED_COLUMN_NAME": "id",
+          "REFERENCES_LOCAL_DATABASE": 1,
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "RESTRICT",
+          "MATCH_OPTION": "NONE"
+        }
+      ],
+      "checks": [
+        {
+          "CONSTRAINT_NAME": "chk_item_price",
+          "CHECK_CLAUSE": "(`price` >= 0)",
+          "ENFORCED": "YES"
+        },
+        {
+          "CONSTRAINT_NAME": "chk_item_quantity",
+          "CHECK_CLAUSE": "(`quantity` > 0)",
+          "ENFORCED": "YES"
+        }
+      ],
+      "properties": [
+        {
+          "ENGINE": "InnoDB",
+          "ROW_FORMAT": "Dynamic",
+          "TABLE_COLLATION": "utf8mb4_unicode_ci",
+          "AUTO_INCREMENT": "16",
+          "CREATE_OPTIONS": "",
+          "TABLE_COMMENT": ""
+        }
+      ]
+    }
+  },
+  "columnChecks": [
+    {
+      "table": "products",
+      "column": "id",
+      "type": "int",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "name",
+      "type": "varchar(255)",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "price",
+      "type": "decimal(15,2)",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "image",
+      "type": "varchar(500)",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "stock",
+      "type": "int",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "description",
+      "type": "text",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "created_at",
+      "type": "timestamp",
+      "match": true
+    },
+    {
+      "table": "products",
+      "column": "updated_at",
+      "type": "timestamp",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "id",
+      "type": "varchar(50)",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "customer_name",
+      "type": "varchar(255)",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "customer_phone",
+      "type": "varchar(50)",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "customer_address",
+      "type": "text",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "total_price",
+      "type": "decimal(15,2)",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "status",
+      "type": "varchar(50)",
+      "match": true
+    },
+    {
+      "table": "orders",
+      "column": "created_at",
+      "type": "timestamp",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "id",
+      "type": "int",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "order_id",
+      "type": "varchar(50)",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "product_id",
+      "type": "int",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "product_name",
+      "type": "varchar(255)",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "price",
+      "type": "decimal(15,2)",
+      "match": true
+    },
+    {
+      "table": "order_items",
+      "column": "quantity",
+      "type": "int",
+      "match": true
+    }
+  ],
+  "foreignKeys": [
+    {
+      "CONSTRAINT_NAME": "fk_order_items_order",
+      "COLUMN_NAME": "order_id",
+      "ORDINAL_POSITION": 1,
+      "POSITION_IN_UNIQUE_CONSTRAINT": 1,
+      "REFERENCED_TABLE_NAME": "orders",
+      "REFERENCED_COLUMN_NAME": "id",
+      "REFERENCES_LOCAL_DATABASE": 1,
+      "UPDATE_RULE": "NO ACTION",
+      "DELETE_RULE": "CASCADE",
+      "MATCH_OPTION": "NONE"
+    },
+    {
+      "CONSTRAINT_NAME": "fk_order_items_product",
+      "COLUMN_NAME": "product_id",
+      "ORDINAL_POSITION": 1,
+      "POSITION_IN_UNIQUE_CONSTRAINT": 1,
+      "REFERENCED_TABLE_NAME": "products",
+      "REFERENCED_COLUMN_NAME": "id",
+      "REFERENCES_LOCAL_DATABASE": 1,
+      "UPDATE_RULE": "NO ACTION",
+      "DELETE_RULE": "RESTRICT",
+      "MATCH_OPTION": "NONE"
+    }
+  ],
+  "note": "Existing PNG visually checked; Mermaid columns/types and FK relationships checked against recorded MySQL metadata. No live database query or new runtime test."
+}

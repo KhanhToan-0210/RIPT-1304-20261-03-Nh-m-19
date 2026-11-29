@@ -32,7 +32,7 @@ async function main() {
     assert.equal(boot.project, PROJECT);
     const protectedBefore = protectedBaseline();
     const dataBefore = { A: capture(PROJECT, 'primary-web'), B: capture(PROJECT, 'standby-web') };
-    const initial = await request('http://127.0.0.1:18100', '/cluster/status');
+    const initial = await request('http://127.0.0.1:19100', '/cluster/status');
     assert.equal(initial.status, 200);
     assert.equal(initial.body.state, 'MAINTENANCE');
     assert.equal(initial.body.activeWriter, null);
@@ -73,7 +73,7 @@ async function main() {
         for (const update of ["active_writer = 'A'", "state = 'PRIMARY_ACTIVE', active_writer = NULL, activation_complete = TRUE, epoch = 1"]) {
             assert.throws(() => c2Sql('control-db', `UPDATE cluster_state SET ${update} WHERE namespace='${PROJECT}';`, 'shoponline_control_c2a'), /3819|chk_cluster_writer/);
         }
-        assert.equal((await request('http://127.0.0.1:18100', '/cluster/status')).body.activeWriter, null);
+        assert.equal((await request('http://127.0.0.1:19100', '/cluster/status')).body.activeWriter, null);
     });
 
     await check('C2A-03 runtime initialization and verified source snapshot', async () => {
@@ -96,9 +96,9 @@ async function main() {
 
     await check('C2A-04 gateway maintenance default', async () => {
         compose(['exec', '-T', 'gateway', 'nginx', '-t']);
-        assert.equal((await request('http://127.0.0.1:18080', '/live')).status, 200);
+        assert.equal((await request('http://127.0.0.1:19080', '/live')).status, 200);
         for (const [route, method] of [['/', 'GET'], ['/api/products', 'POST'], ['/api/orders', 'POST'], ['/ready', 'GET']]) {
-            const r = await request('http://127.0.0.1:18080', route, method, method === 'POST' ? {} : undefined);
+            const r = await request('http://127.0.0.1:19080', route, method, method === 'POST' ? {} : undefined);
             assert.equal(r.status, 503);
             assert.equal(r.body.code, 'MAINTENANCE');
             assert.equal(r.body.writer, null);
@@ -114,7 +114,7 @@ async function main() {
             ['/api/orders', 'POST', { customerName: 'C2a', customerPhone: '0900000000', customerAddress: 'TEST', items: [{ id: 1, quantity: 1 }] }],
             ['/future-write', 'POST', {}]
         ];
-        for (const base of ['http://127.0.0.1:18100', 'http://127.0.0.1:18101']) {
+        for (const base of ['http://127.0.0.1:19100', 'http://127.0.0.1:19101']) {
             assert.equal((await request(base, '/live')).status, 200);
             const health = await request(base, '/health');
             assert.equal(health.status, 200);
@@ -152,17 +152,17 @@ async function main() {
     await check('C2A-07 control database outage fails closed and recovers', async () => {
         try {
             compose(['stop', '--timeout', '5', 'control-db']);
-            for (const base of ['http://127.0.0.1:18100', 'http://127.0.0.1:18101']) {
+            for (const base of ['http://127.0.0.1:19100', 'http://127.0.0.1:19101']) {
                 const r = await request(base, '/api/products', 'POST', { name: 'Blocked during outage', price: 1 });
                 assert.equal(r.status, 503);
                 assert.equal(r.body.code, 'COORDINATOR_UNAVAILABLE');
                 assert.equal((await request(base, '/cluster/status')).status, 503);
             }
-            assert.equal((await request('http://127.0.0.1:18080', '/')).status, 503);
+            assert.equal((await request('http://127.0.0.1:19080', '/')).status, 503);
         } finally {
             compose(['start', '--wait', '--wait-timeout', '90', 'control-db'], { timeout: 120000 });
         }
-        const recovered = await request('http://127.0.0.1:18100', '/cluster/status');
+        const recovered = await request('http://127.0.0.1:19100', '/cluster/status');
         assert.equal(recovered.status, 200);
         assert.equal(recovered.body.state, 'MAINTENANCE');
         assert.equal(recovered.body.activeWriter, null);

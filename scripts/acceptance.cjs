@@ -15,8 +15,8 @@ const report = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8'
 const now = () => new Date().toISOString();
 function save() { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n'); }
 function artifact(file, data) { fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n'); return file; }
-async function state() { return (await ops.http('http://127.0.0.1:18100/cluster/status')).data; }
-async function mutate(route, method, body, key, base = 'http://127.0.0.1:18080') {
+async function state() { return (await ops.http('http://127.0.0.1:19100/cluster/status')).data; }
+async function mutate(route, method, body, key, base = 'http://127.0.0.1:19080') {
     return ops.http(base + route, { method, headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
         body: body === undefined ? undefined : JSON.stringify(body) });
 }
@@ -62,17 +62,17 @@ async function stage1() {
     const body = { customerName: 'Admission TEST', customerPhone: '0900000000', customerAddress: 'TEST', items: [{ id: p.id, quantity: 1 }] };
     const first = await mutate('/api/orders', 'POST', body, 'guard-order-' + id);
     assert.equal(first.status, 201, JSON.stringify(first.data));
-    const beforeReplay = (await ops.http('http://127.0.0.1:18080/api/products/' + p.id)).data.stock;
+    const beforeReplay = (await ops.http('http://127.0.0.1:19080/api/products/' + p.id)).data.stock;
     const replay = await mutate('/api/orders', 'POST', body, 'guard-order-' + id);
     assert.equal(replay.status, 201);
     assert.equal(replay.data.order.id, first.data.order.id);
-    assert.equal((await ops.http('http://127.0.0.1:18080/api/products/' + p.id)).data.stock, beforeReplay);
+    assert.equal((await ops.http('http://127.0.0.1:19080/api/products/' + p.id)).data.stock, beforeReplay);
     const conflict = await mutate('/api/orders', 'POST', { ...body, customerName: 'Changed body' }, 'guard-order-' + id);
     assert.equal(conflict.status, 409);
     const simultaneous = await Promise.all([1, 2].map(() => mutate('/api/orders', 'POST', body, 'guard-concurrent-' + id)));
     assert.ok(simultaneous.every(r => r.status === 201), JSON.stringify(simultaneous));
     assert.equal(simultaneous[0].data.order.id, simultaneous[1].data.order.id);
-    assert.equal((await ops.http('http://127.0.0.1:18080/api/products/' + p.id)).data.stock, 18);
+    assert.equal((await ops.http('http://127.0.0.1:19080/api/products/' + p.id)).data.stock, 18);
     checks.push('same/concurrent idempotency key commits exactly once; conflicting body 409');
     for (const [suffix, payload, status] of [
         ['invalid', { ...body, items: [{ id: p.id, quantity: -1 }] }, 400],
@@ -88,11 +88,11 @@ async function stage1() {
     checks.push('DELETE receipt can be replayed after the product is gone');
     for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
         const r = await mutate('/api/products' + (method === 'POST' ? '' : '/' + p.id), method, pBody,
-            'inactive-' + method + '-' + id, 'http://127.0.0.1:18101');
+            'inactive-' + method + '-' + id, 'http://127.0.0.1:19101');
         assert.equal(r.status, 503);
         assert.equal(r.data.code, 'NODE_INACTIVE');
     }
-    const spoofed = await ops.http('http://127.0.0.1:18101/api/products', { method: 'POST', headers: {
+    const spoofed = await ops.http('http://127.0.0.1:19101/api/products', { method: 'POST', headers: {
         'Content-Type': 'application/json', 'Idempotency-Key': 'spoof-' + id,
         'X-Active-Writer': 'B', 'X-ShopOnline-Gateway': '1', 'X-ShopOnline-Gateway-Generation': s.gatewayGeneration }, body: JSON.stringify(pBody) });
     assert.equal(spoofed.status, 503);
@@ -109,17 +109,17 @@ async function stage1() {
     const aBeforeOutage = ops.inspect('A', s.nodes.A.database);
     try {
         compose(['stop', '--timeout', '5', 'control-db']);
-        for (const port of [18100, 18101]) {
+        for (const port of [19100, 19101]) {
             const r = await mutate('/api/products', 'POST', pBody, 'outage-' + port + '-' + id, 'http://127.0.0.1:' + port);
             assert.equal(r.status, 503);
         }
         const gateway = await ops.waitFor(async () => {
-            const r = await ops.http('http://127.0.0.1:18080/gateway/status');
+            const r = await ops.http('http://127.0.0.1:19080/gateway/status');
             return r.data.target === null && r;
         });
         assert.equal(gateway.data.stage, 'maintenance');
     } finally { compose(['start', '--wait', '--wait-timeout', '90', 'control-db'], { timeout: 120000 }); }
-    await ops.waitFor(async () => (await ops.http('http://127.0.0.1:18080/ready')).status === 200);
+    await ops.waitFor(async () => (await ops.http('http://127.0.0.1:19080/ready')).status === 200);
     assert.equal(ops.inspect('A', s.nodes.A.database).businessSha256, aBeforeOutage.businessSha256);
     compareInactive();
     checks.push('control outage fails closed, gateway maintenance, canonical A restored with no extra data');
@@ -139,7 +139,7 @@ async function purchase(stage, expectedNode) {
     const current = await state();
     assert.equal(current.activeWriter, expectedNode);
     await ops.waitFor(async () => {
-        const r = await ops.http('http://127.0.0.1:18080/ready');
+        const r = await ops.http('http://127.0.0.1:19080/ready');
         return r.status === 200 && r.data.nodeId === expectedNode;
     });
     const progress = report.progress[stage] ||= {};
@@ -190,8 +190,8 @@ async function kt2() {
         progress.primaryStoppedAt = now(); save();
         const stopped = JSON.parse(docker(['inspect', serviceId(PROJECT, 'primary-web')]))[0];
         artifact(path.join(DIR, 'KT2-primary-stopped.json'), { time: now(), name: stopped.Name, id: stopped.Id, state: stopped.State.Status });
-        await ops.waitFor(async () => (await ops.http('http://127.0.0.1:18080/gateway/status')).data.target === null);
-        await capturePage('http://127.0.0.1:18080/', path.join(DIR, 'KT2-maintenance.png'));
+        await ops.waitFor(async () => (await ops.http('http://127.0.0.1:19080/gateway/status')).data.target === null);
+        await capturePage('http://127.0.0.1:19080/', path.join(DIR, 'KT2-maintenance.png'));
         const transition = await ops.transitionTo('B');
         progress.transition = transition.id;
         progress.serviceRestoredAt = transition.serviceRestoredAt;
@@ -252,16 +252,16 @@ async function kt3() {
     let current = await state();
     if (current.activeWriter === 'B') {
         if (!progress.gatewayRestart) {
-            const beforeRoute = await ops.http('http://127.0.0.1:18080/gateway/status');
+            const beforeRoute = await ops.http('http://127.0.0.1:19080/gateway/status');
             compose(['restart', '--timeout', '5', 'gateway']);
             const afterRoute = await ops.waitFor(async () => {
-                const r = await ops.http('http://127.0.0.1:18080/gateway/status');
-                const ready = await ops.http('http://127.0.0.1:18080/ready');
+                const r = await ops.http('http://127.0.0.1:19080/gateway/status');
+                const ready = await ops.http('http://127.0.0.1:19080/ready');
                 return r.status === 200 && r.data.target === 'B' && r.data.generation === current.gatewayGeneration &&
                     ready.status === 200 && ready.data.database.databaseName === current.nodes.B.database && { route: r.data, ready: ready.data };
             });
             progress.gatewayRestart = artifact(path.join(DIR, 'KT2-gateway-restart.json'), { result: 'PASS', time: now(), beforeRoute, afterRoute });
-            await capturePage('http://127.0.0.1:18080/gateway/status', path.join(DIR, 'KT2-gateway-after-restart.png'));
+            await capturePage('http://127.0.0.1:19080/gateway/status', path.join(DIR, 'KT2-gateway-after-restart.png'));
             report.stages.kt2.gatewayRestart = { status: 'PASS', proof: progress.gatewayRestart,
                 screenshot: path.join(DIR, 'KT2-gateway-after-restart.png') };
             save();
@@ -293,7 +293,7 @@ async function kt3() {
             const refused = await mutate('/api/orders', 'POST', {
                 customerName: 'Blocked drain TEST', customerPhone: '0900000000', customerAddress: 'TEST',
                 items: [{ id: product.id, quantity: 1 }]
-            }, 'drain-refused-' + report.runId, 'http://127.0.0.1:18101');
+            }, 'drain-refused-' + report.runId, 'http://127.0.0.1:19101');
             assert.equal(refused.status, 503);
             assert.equal(refused.data.code, 'MAINTENANCE');
             progress.lockProof = artifact(path.join(DIR, 'KT3-drain-locks.json'), {
@@ -331,7 +331,7 @@ async function kt3() {
     const targetDrain = sqlOrder('A', current.nodes.A.database, progress.drainOrderId);
     assert.deepEqual(targetDrain, sourceDrain);
     assert.equal(recoveredOrder.stocks[0].stock, 7);
-    const throughA = await ops.http('http://127.0.0.1:18080/api/orders/' + bOrderId);
+    const throughA = await ops.http('http://127.0.0.1:19080/api/orders/' + bOrderId);
     assert.equal(throughA.status, 200);
     assert.equal(throughA.data.data.id, bOrderId);
     const comparisonFile = artifact(path.join(DIR, 'KT3-B-orders-preserved-on-A.json'), {
@@ -340,7 +340,7 @@ async function kt3() {
     });
     const post = await purchase('KT3', 'A');
     const bDenied = await mutate('/api/products', 'POST', { name: 'KT3 blocked B', price: 1 },
-        'kt3-inactive-' + report.runId, 'http://127.0.0.1:18101');
+        'kt3-inactive-' + report.runId, 'http://127.0.0.1:19101');
     assert.equal(bDenied.status, 503); assert.equal(bDenied.data.code, 'NODE_INACTIVE');
     return { ...post, preservedBOrderId: bOrderId, drainOrderId: progress.drainOrderId,
         sourceDatabase: progress.sourceDatabase, restoredDatabase: current.nodes.A.database,
@@ -361,8 +361,8 @@ async function operations() {
     const a = proof('A', current.nodes.A.database);
     const b = proof('B', current.nodes.B.database);
     assert.equal(a.gate, 1); assert.equal(a.readOnly, 0); assert.equal(b.gate, 0); assert.equal(b.superReadOnly, 1);
-    assert.equal((await ops.http('http://127.0.0.1:18080/ready')).status, 200);
-    assert.equal((await ops.http('http://127.0.0.1:18080/api/orders/' + report.stages.kt2.orderId)).status, 200);
+    assert.equal((await ops.http('http://127.0.0.1:19080/ready')).status, 200);
+    assert.equal((await ops.http('http://127.0.0.1:19080/api/orders/' + report.stages.kt2.orderId)).status, 200);
     const containers = JSON.parse(docker(['inspect', ...['primary-web', 'standby-web', 'primary-db', 'standby-db', 'gateway', 'control-db'].map(x => serviceId(PROJECT, x))]));
     assert.ok(containers.every(c => c.State.Status === 'running' && c.State.Health.Status === 'healthy'));
     return { time: now(), writer: 'A', database: current.nodes.A.database, a, b,

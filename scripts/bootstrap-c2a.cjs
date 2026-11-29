@@ -37,7 +37,7 @@ async function bootstrap() {
         console.log('C2a is already bootstrapped. Run node scripts/test-c2a.cjs to inspect it.');
         return;
     }
-    for (const port of [18080, 18100, 18101]) await checkPort(port);
+    for (const port of [19080, 19100, 19101]) await checkPort(port);
     const before = protectedBaseline();
     saveJson('protected-before.json', before);
     const secrets = initializeEnvironment();

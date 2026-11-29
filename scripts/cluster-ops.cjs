@@ -164,7 +164,7 @@ function restore(node, manifest, epoch, transition, username) {
 async function coordinator() {
     const runtimeModule = path.join(ROOT, '.runtime', 'c2-cli-deps', 'node_modules', 'mysql2', 'promise.js');
     const mysql = fs.existsSync(runtimeModule) ? require(runtimeModule) : require('mysql2/promise');
-    const connection = await mysql.createConnection({ host: '127.0.0.1', port: 18106, user: 'c2_coordinator',
+    const connection = await mysql.createConnection({ host: '127.0.0.1', port: 19106, user: 'c2_coordinator',
         password: secret('C2_COORDINATOR_PASSWORD'), database: 'shoponline_control_c2a',
         supportBigNumbers: true, bigNumberStrings: true, connectTimeout: 5000 });
     const [[lock]] = await connection.query('SELECT GET_LOCK(?,0) AS acquired, CONNECTION_ID() AS owner', [LOCK]);
@@ -197,9 +197,9 @@ async function routePlan(owner, target, epoch, generation, transition, stage, bi
 
 async function waitRoute(target, generation, transition, stage) {
     return waitFor(async () => {
-        const route = await http('http://127.0.0.1:18080/gateway/status');
+        const route = await http('http://127.0.0.1:19080/gateway/status');
         if (route.status !== 200 || route.data.target !== target || route.data.generation !== generation || route.data.stage !== stage) return false;
-        const candidate = await http('http://127.0.0.1:18080/__candidate');
+        const candidate = await http('http://127.0.0.1:19080/__candidate');
         if (candidate.status !== 200 || candidate.data.nodeId !== target || candidate.data.generation !== generation) return false;
         const workers = docker(['exec', serviceId(PROJECT, 'gateway'), 'ps', '-o', 'args']).toString();
         if (workers.includes('worker process is shutting down')) return false;
@@ -294,7 +294,7 @@ async function transitionTo(target, { initial = false } = {}) {
         published = true;
         evidence.publishedAt = stamp();
         evidence.ready = await waitFor(async () => {
-            const r = await http('http://127.0.0.1:18080/ready');
+            const r = await http('http://127.0.0.1:19080/ready');
             return r.status === 200 && r.data.nodeId === target && r.data.database.databaseName === binding.database && r;
         });
         evidence.serviceRestoredAt = stamp();
@@ -302,7 +302,7 @@ async function transitionTo(target, { initial = false } = {}) {
             // Bring the old web back once with its stale writer account, then test denial.
             compose(['start', web(source)]);
             const denied = await waitFor(async () => {
-                const port = source === 'A' ? 18100 : 18101;
+                const port = source === 'A' ? 19100 : 19101;
                 const r = await http('http://127.0.0.1:' + port + '/api/products', { method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': 'stale-' + id },
                     body: JSON.stringify({ name: 'blocked stale writer', price: 1 }) });

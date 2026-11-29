@@ -13,7 +13,7 @@ async function capturePage(url, file) {
 }
 
 async function browserOrder(stage, progress, directory, saveProgress) {
-    const base = 'http://127.0.0.1:18080';
+    const base = 'http://127.0.0.1:19080';
     const browser = await chromium.launch({ channel: 'chrome', headless: true });
     fs.mkdirSync(directory, { recursive: true });
     const errors = [];

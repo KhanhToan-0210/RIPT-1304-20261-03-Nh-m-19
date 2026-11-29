@@ -1,0 +1,185 @@
+{
+  "time": "2026-11-18T11:09:45.285Z",
+  "result": "PASS",
+  "sourceDatabase": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+  "targetDatabase": "shoponline_check_c2a_a_r_1795000150418_7652da",
+  "bOrderId": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+  "drainOrderId": "a569f29e-7aac-43a5-91d3-1c346e83a3b1",
+  "sourceOrder": {
+    "order": {
+      "id": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+      "total": "250000.00",
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-11-18 11:05:40",
+      "customerName": "KT2 TEST 20261118",
+      "customerPhone": "0900000000",
+      "customerAddress": "Địa chỉ kiểm thử ShopOnline"
+    },
+    "items": [
+      {
+        "id": 16,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "orderId": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+        "quantity": 2,
+        "productId": 33
+      }
+    ],
+    "stocks": [
+      {
+        "id": 33,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "stock": 7
+      }
+    ],
+    "receipts": [
+      {
+        "key": "e540a8de-fa82-4e7d-83d6-02dff1ac9b5a",
+        "hash": "95c57d0d891e66f521412ce7551ca93a830fc89b2a35105b43f46fc33aed468c",
+        "node": "B",
+        "epoch": "4",
+        "state": "COMMITTED",
+        "status": 201
+      }
+    ]
+  },
+  "recoveredOrder": {
+    "order": {
+      "id": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+      "total": "250000.00",
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-11-18 11:05:40",
+      "customerName": "KT2 TEST 20261118",
+      "customerPhone": "0900000000",
+      "customerAddress": "Địa chỉ kiểm thử ShopOnline"
+    },
+    "items": [
+      {
+        "id": 16,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "orderId": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+        "quantity": 2,
+        "productId": 33
+      }
+    ],
+    "stocks": [
+      {
+        "id": 33,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "stock": 7
+      }
+    ],
+    "receipts": [
+      {
+        "key": "e540a8de-fa82-4e7d-83d6-02dff1ac9b5a",
+        "hash": "95c57d0d891e66f521412ce7551ca93a830fc89b2a35105b43f46fc33aed468c",
+        "node": "B",
+        "epoch": "4",
+        "state": "COMMITTED",
+        "status": 201
+      }
+    ]
+  },
+  "sourceDrain": {
+    "order": {
+      "id": "a569f29e-7aac-43a5-91d3-1c346e83a3b1",
+      "total": "125000.00",
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-11-18 11:09:01",
+      "customerName": "KT3 drain TEST",
+      "customerPhone": "0900000000",
+      "customerAddress": "TEST drain before snapshot"
+    },
+    "items": [
+      {
+        "id": 17,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "orderId": "a569f29e-7aac-43a5-91d3-1c346e83a3b1",
+        "quantity": 1,
+        "productId": 33
+      }
+    ],
+    "stocks": [
+      {
+        "id": 33,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "stock": 7
+      }
+    ],
+    "receipts": [
+      {
+        "key": "drain-order-7996e0b7-33e9-4d34-8910-d185909317e7",
+        "hash": "e55b7b633ce669b63ad4dd0f8613fe4fddc11f8f43d57739fab7f00e03207a98",
+        "node": "B",
+        "epoch": "4",
+        "state": "COMMITTED",
+        "status": 201
+      }
+    ]
+  },
+  "targetDrain": {
+    "order": {
+      "id": "a569f29e-7aac-43a5-91d3-1c346e83a3b1",
+      "total": "125000.00",
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-11-18 11:09:01",
+      "customerName": "KT3 drain TEST",
+      "customerPhone": "0900000000",
+      "customerAddress": "TEST drain before snapshot"
+    },
+    "items": [
+      {
+        "id": 17,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "orderId": "a569f29e-7aac-43a5-91d3-1c346e83a3b1",
+        "quantity": 1,
+        "productId": 33
+      }
+    ],
+    "stocks": [
+      {
+        "id": 33,
+        "name": "KT2 ShopOnline TEST 7996e0b7",
+        "price": "125000.00",
+        "stock": 7
+      }
+    ],
+    "receipts": [
+      {
+        "key": "drain-order-7996e0b7-33e9-4d34-8910-d185909317e7",
+        "hash": "e55b7b633ce669b63ad4dd0f8613fe4fddc11f8f43d57739fab7f00e03207a98",
+        "node": "B",
+        "epoch": "4",
+        "state": "COMMITTED",
+        "status": 201
+      }
+    ]
+  },
+  "gatewayOrder": {
+    "success": true,
+    "data": {
+      "id": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+      "customerName": "KT2 TEST 20261118",
+      "customerPhone": "0900000000",
+      "customerAddress": "Địa chỉ kiểm thử ShopOnline",
+      "totalPrice": "250000.00",
+      "status": "Chờ xác nhận",
+      "createdAt": "2026-11-18T11:05:40.000Z",
+      "items": [
+        {
+          "id": 33,
+          "productId": 33,
+          "name": "KT2 ShopOnline TEST 7996e0b7",
+          "price": "125000.00",
+          "quantity": 2
+        }
+      ]
+    }
+  }
+}

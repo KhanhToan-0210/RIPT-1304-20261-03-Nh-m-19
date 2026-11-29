@@ -1,0 +1,392 @@
+{
+  "resources": [
+    {
+      "name": "/primary-db",
+      "id": "cde97c0d233354bb37bc74b073d174282c074171f797fc072806947b62f751a3",
+      "startedAt": "2026-11-18T09:23:06.780147383Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/run/desktop/mnt/host/d/BTL_platform/RIPT-1304-20261-03-Nh-m-19/database/schema.sql",
+          "Destination": "/docker-entrypoint-initdb.d/init.sql",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "volume",
+          "Name": "ript-1304-20261-03-nh-m-19_primary_db_data",
+          "Source": "/var/lib/docker/volumes/ript-1304-20261-03-nh-m-19_primary_db_data/_data",
+          "Destination": "/var/lib/mysql",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "ports": {
+        "3306/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "3308"
+          }
+        ]
+      },
+      "configSha256": "bb65ed913af08d49d5cf9666a8a560c999169731903f1eaa58bc60198f3bb034"
+    },
+    {
+      "name": "/primary-web",
+      "id": "1b4145b247fcb3cd36af43a0a98fe1eb9a471cbceab9123f13da3d7a7cc5475b",
+      "startedAt": "2026-11-18T09:23:06.782230242Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\frontend",
+          "Destination": "/app/frontend",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\backend\\server.js",
+          "Destination": "/app/backend/server.js",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\backend\\src",
+          "Destination": "/app/backend/src",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "8000"
+          }
+        ]
+      },
+      "configSha256": "a1b56d7056a2ac0c3235eea696a527ba2263cd2f519221a4466df62121d59278"
+    },
+    {
+      "name": "/shoponline-test-b-20261117-primary-db-1",
+      "id": "1820a399a53154a68f44ca5cc76c71b4ddd29cbc5f8bc28bbb45b6191c53f24d",
+      "startedAt": "2026-11-18T09:24:30.811885957Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/run/desktop/mnt/host/d/BTL_platform/shoponline-integration/database/schema.sql",
+          "Destination": "/docker-entrypoint-initdb.d/01-schema.sql",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/run/desktop/mnt/host/d/BTL_platform/shoponline-integration/database/seed.sql",
+          "Destination": "/docker-entrypoint-initdb.d/02-seed.sql",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "volume",
+          "Name": "shoponline-test-b-20261117_primary_test_data",
+          "Source": "/var/lib/docker/volumes/shoponline-test-b-20261117_primary_test_data/_data",
+          "Destination": "/var/lib/mysql",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "ports": {},
+      "configSha256": "c207f160a5ef30808c235bd51af99be4a7f815ca8c3302f7f35d987eec64f541"
+    },
+    {
+      "name": "/shoponline-test-b-20261117-primary-web-1",
+      "id": "1a371f75a65153e9143b6fbb83920c4206f392709131aa4bb1d1670667d3d7dd",
+      "startedAt": "2026-11-18T09:24:36.690869859Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\shoponline-integration\\database",
+          "Destination": "/app/database",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18000"
+          }
+        ]
+      },
+      "configSha256": "358fb2b097fea3a7230d208740563e184cf594e1a57695b2ac76d5e63b048692"
+    },
+    {
+      "name": "/shoponline-test-b-20261117-standby-db-1",
+      "id": "a5ca3d01e49b3aeee9efbb88b9d33cffce13bcb0745f3aae3e9900844e093007",
+      "startedAt": "2026-11-18T09:24:30.450243591Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/run/desktop/mnt/host/d/BTL_platform/shoponline-integration/database/schema.sql",
+          "Destination": "/docker-entrypoint-initdb.d/01-schema.sql",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "/run/desktop/mnt/host/d/BTL_platform/shoponline-integration/database/seed.sql",
+          "Destination": "/docker-entrypoint-initdb.d/02-seed.sql",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "volume",
+          "Name": "shoponline-test-b-20261117_standby_test_data",
+          "Source": "/var/lib/docker/volumes/shoponline-test-b-20261117_standby_test_data/_data",
+          "Destination": "/var/lib/mysql",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "ports": {},
+      "configSha256": "991892ced5c890fa34bf4abfd809441f6e1f5a3ae7a727a005a95adc75cafe55"
+    },
+    {
+      "name": "/shoponline-test-b-20261117-standby-web-1",
+      "id": "e958f662e8a7a8ec67e791ec57b3dcb54f9e26b778efea2378c6226aff395b3b",
+      "startedAt": "2026-11-18T09:24:36.364297645Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\shoponline-integration\\database",
+          "Destination": "/app/database",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18001"
+          }
+        ]
+      },
+      "configSha256": "7e240361b9834bea38477d28833d842b697398682382e0279f31cb2eebbfbe2c"
+    },
+    {
+      "name": "/standby-db",
+      "id": "3ab09acf1b7a0958f69427859e02867a56a2654dc4c111c06e56c44c02eaf89b",
+      "startedAt": "2026-11-18T09:23:06.783535424Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\database\\schema.sql",
+          "Destination": "/docker-entrypoint-initdb.d/init.sql",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "volume",
+          "Name": "ript-1304-20261-03-nh-m-19_standby_db_data",
+          "Source": "/var/lib/docker/volumes/ript-1304-20261-03-nh-m-19_standby_db_data/_data",
+          "Destination": "/var/lib/mysql",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "ports": {
+        "3306/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "3309"
+          }
+        ]
+      },
+      "configSha256": "5d07f521924b3b9d9d3e52326d9d098301226893c06648c2f2390f58cca3bcdb"
+    },
+    {
+      "name": "/standby-web",
+      "id": "4e36dfd2d0e6bdf226d7a6a711d0304d5cc84fb4e9e0792eba2816784fb0a447",
+      "startedAt": "2026-11-18T09:23:06.784930929Z",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\frontend",
+          "Destination": "/app/frontend",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\backend\\server.js",
+          "Destination": "/app/backend/server.js",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        },
+        {
+          "Type": "bind",
+          "Source": "D:\\BTL_platform\\RIPT-1304-20261-03-Nh-m-19\\backend\\src",
+          "Destination": "/app/backend/src",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "",
+            "HostPort": "8001"
+          }
+        ]
+      },
+      "configSha256": "030709da8840c06a8bdfadf27aa43cf5fb4676aff350eaf924d3def6adfaf6df"
+    }
+  ],
+  "fingerprints": {
+    "demo-A": {
+      "identity": {
+        "databaseName": "shoponline",
+        "serverUuid": "aee608d7-d9f6-11f1-903a-deccd7bce739",
+        "readOnly": "0",
+        "superReadOnly": "0"
+      },
+      "grants": [
+        {
+          "Grants for root@%": "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`%` WITH GRANT OPTION"
+        },
+        {
+          "Grants for root@%": "GRANT APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_USER_ID,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,XA_RECOVER_ADMIN ON *.* TO `root`@`%` WITH GRANT OPTION"
+        }
+      ],
+      "data": {
+        "order_items": {
+          "count": 4,
+          "sha256": "9e07a1e92dc1f16c519d99b263fc714e784190e028a4d794cd4bb50c1bc2c61f"
+        },
+        "orders": {
+          "count": 3,
+          "sha256": "b4b8e1df044174cef0a8da74f54e90f366d939f9df43fa6be279cf0653dc47a7"
+        },
+        "products": {
+          "count": 12,
+          "sha256": "ba9fd82ce6e57e2f95d29246064c13fced2f386d2bb28baf40969f0aacc3d23e"
+        }
+      }
+    },
+    "demo-B": {
+      "identity": {
+        "databaseName": "shoponline",
+        "serverUuid": "aed5d010-d9f6-11f1-9f76-a61bec0e3429",
+        "readOnly": "0",
+        "superReadOnly": "0"
+      },
+      "grants": [
+        {
+          "Grants for root@%": "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `root`@`%` WITH GRANT OPTION"
+        },
+        {
+          "Grants for root@%": "GRANT APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_USER_ID,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,XA_RECOVER_ADMIN ON *.* TO `root`@`%` WITH GRANT OPTION"
+        }
+      ],
+      "data": {
+        "order_items": {
+          "count": 4,
+          "sha256": "9e07a1e92dc1f16c519d99b263fc714e784190e028a4d794cd4bb50c1bc2c61f"
+        },
+        "orders": {
+          "count": 3,
+          "sha256": "b4b8e1df044174cef0a8da74f54e90f366d939f9df43fa6be279cf0653dc47a7"
+        },
+        "products": {
+          "count": 12,
+          "sha256": "ba9fd82ce6e57e2f95d29246064c13fced2f386d2bb28baf40969f0aacc3d23e"
+        }
+      }
+    },
+    "phase-b-A": {
+      "identity": {
+        "databaseName": "shoponline_check_phase_b",
+        "serverUuid": "5197033f-e297-11f1-908f-321b3f12d865",
+        "readOnly": "0",
+        "superReadOnly": "0"
+      },
+      "grants": [
+        {
+          "Grants for shoponline_test@%": "GRANT USAGE ON *.* TO `shoponline_test`@`%`"
+        },
+        {
+          "Grants for shoponline_test@%": "GRANT ALL PRIVILEGES ON `shoponline\\_check\\_phase\\_b`.* TO `shoponline_test`@`%`"
+        }
+      ],
+      "data": {
+        "order_items": {
+          "count": 12,
+          "sha256": "2990b8a88b3fd95c957c67a306a3e6fc35ddd98a8ef4a11dc229ee951295fc2a"
+        },
+        "orders": {
+          "count": 11,
+          "sha256": "b1a37345a11a021c8883433244d900f8c2484d192125e0ff5deccadb8d3fac26"
+        },
+        "products": {
+          "count": 26,
+          "sha256": "85fbb221d95c22f848d56a525d99973bca72970f91dedcf2654d756143b67f7e"
+        }
+      }
+    },
+    "phase-b-B": {
+      "identity": {
+        "databaseName": "shoponline_check_phase_b",
+        "serverUuid": "518cc802-e297-11f1-bd80-32ca2bca3ebd",
+        "readOnly": "0",
+        "superReadOnly": "0"
+      },
+      "grants": [
+        {
+          "Grants for shoponline_test@%": "GRANT USAGE ON *.* TO `shoponline_test`@`%`"
+        },
+        {
+          "Grants for shoponline_test@%": "GRANT ALL PRIVILEGES ON `shoponline\\_check\\_phase\\_b`.* TO `shoponline_test`@`%`"
+        }
+      ],
+      "data": {
+        "order_items": {
+          "count": 11,
+          "sha256": "22fc8efd602947e1338564a25284b52c60e0baae64353b6a5a611a361996d08f"
+        },
+        "orders": {
+          "count": 10,
+          "sha256": "9a2f17e2a6314bfa47efe8c3bfbafe8d7aefff471f2a6f481c307b9ed6660e6d"
+        },
+        "products": {
+          "count": 22,
+          "sha256": "4592e2ea20c5911eec637fbd8bc67fba2c556cac3f9beeeec664d5dab37b46d3"
+        }
+      }
+    }
+  }
+}

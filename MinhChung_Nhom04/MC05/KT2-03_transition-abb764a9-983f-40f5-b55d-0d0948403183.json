@@ -1,0 +1,193 @@
+{
+  "id": "transition-abb764a9-983f-40f5-b55d-0d0948403183",
+  "target": "B",
+  "initial": false,
+  "startedAt": "2026-11-18T11:05:03.204Z",
+  "events": [],
+  "source": "A",
+  "sourceBinding": {
+    "epoch": "3",
+    "nodeId": "c2a-primary",
+    "database": "shoponline_check_c2a_a_r_1794998788002_8f4457",
+    "username": "c2_writer_a_3",
+    "manifestId": "snapshot-534c409a-8395-4f99-b625-fef11acbda25",
+    "serverUuid": "f5f660a0-e331-11f1-9aaf-e6f5e7501c0c"
+  },
+  "frozenAt": "2026-11-18T11:05:03.257Z",
+  "sourceFence": {
+    "uuid": "f5f660a0-e331-11f1-9aaf-e6f5e7501c0c",
+    "epoch": "3",
+    "database": "shoponline_check_c2a_a_r_1794998788002_8f4457",
+    "readOnly": 1,
+    "gateEnabled": 0,
+    "superReadOnly": 1,
+    "lockedAccounts": 1,
+    "writerSessions": 0,
+    "unlockedAccounts": 0,
+    "writerTransactions": 0,
+    "verifiedAt": "2026-11-18T11:05:05.944Z"
+  },
+  "targetFence": {
+    "uuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+    "epoch": "0",
+    "database": "shoponline_check_c2a_b_20261118",
+    "readOnly": 1,
+    "gateEnabled": 0,
+    "superReadOnly": 1,
+    "lockedAccounts": 0,
+    "writerSessions": 0,
+    "unlockedAccounts": 0,
+    "writerTransactions": 0,
+    "verifiedAt": "2026-11-18T11:05:07.799Z"
+  },
+  "snapshot": {
+    "id": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+    "sqlFile": "D:\\BTL_platform\\shoponline-integration\\.runtime\\c2-backups\\snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8.sql",
+    "dump": {
+      "bytes": 20904,
+      "encoding": "UTF-8",
+      "sha256": "f7cf637422b1fe4b53290c34303c19d04dc3a4987f232aeb41e3c5f30dee537d"
+    },
+    "startedAt": "2026-11-18T11:05:08.532Z",
+    "finishedAt": "2026-11-18T11:05:09.583Z"
+  },
+  "targetBinding": {
+    "nodeId": "c2a-standby",
+    "database": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+    "serverUuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+    "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+    "epoch": "4",
+    "username": "c2_writer_b_4"
+  },
+  "comparison": {
+    "schema": "caa07e1ad4274b81bffac72996358259a62bd46db19599888a2bdffa616184aa",
+    "data": "6cc868f556f0a386b253bd1429c956c3a9e3aff4f607a0852a7dec567ec33feb",
+    "expectedSchema": "caa07e1ad4274b81bffac72996358259a62bd46db19599888a2bdffa616184aa",
+    "expectedData": "6cc868f556f0a386b253bd1429c956c3a9e3aff4f607a0852a7dec567ec33feb",
+    "counts": {
+      "products": 28,
+      "orders": 14,
+      "order_items": 15,
+      "runtime_write_receipts": 9
+    },
+    "result": "PASS"
+  },
+  "candidate": {
+    "route": {
+      "target": "B",
+      "generation": "4",
+      "stage": "candidate",
+      "transitionId": "transition-abb764a9-983f-40f5-b55d-0d0948403183",
+      "epoch": "4",
+      "environment": "test",
+      "bundleId": "f64c7ec5578cef93a1540b6f0a3e5d6b545dfeca3555223e15e8ce9ba8919f32"
+    },
+    "readiness": {
+      "status": "candidate_ready",
+      "environment": "test",
+      "node": "c2a-standby",
+      "nodeId": "B",
+      "epoch": "4",
+      "generation": "4",
+      "state": "MAINTENANCE",
+      "database": {
+        "databaseName": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+        "serverUuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+        "readOnly": true,
+        "superReadOnly": true,
+        "gate": {
+          "enabled": false,
+          "epoch": "4",
+          "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+          "schemaVersion": 2
+        }
+      },
+      "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8"
+    },
+    "observedAt": "2026-11-18T11:05:23.902Z"
+  },
+  "finalSourceFence": {
+    "uuid": "f5f660a0-e331-11f1-9aaf-e6f5e7501c0c",
+    "epoch": "3",
+    "database": "shoponline_check_c2a_a_r_1794998788002_8f4457",
+    "readOnly": 1,
+    "gateEnabled": 0,
+    "superReadOnly": 1,
+    "lockedAccounts": 1,
+    "writerSessions": 0,
+    "unlockedAccounts": 0,
+    "writerTransactions": 0,
+    "verifiedAt": "2026-11-18T11:05:25.859Z"
+  },
+  "armedRoute": {
+    "route": {
+      "target": "B",
+      "generation": "4",
+      "stage": "armed",
+      "transitionId": "transition-abb764a9-983f-40f5-b55d-0d0948403183",
+      "epoch": "4",
+      "environment": "test",
+      "bundleId": "d6629774b0d11a44e5e18f890abc807877961b8d0f5167f0874c3c01c7bff8bd"
+    },
+    "readiness": {
+      "status": "candidate_ready",
+      "environment": "test",
+      "node": "c2a-standby",
+      "nodeId": "B",
+      "epoch": "4",
+      "generation": "4",
+      "state": "MAINTENANCE",
+      "database": {
+        "databaseName": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+        "serverUuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+        "readOnly": false,
+        "superReadOnly": false,
+        "gate": {
+          "enabled": true,
+          "epoch": "4",
+          "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+          "schemaVersion": 2
+        }
+      },
+      "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8"
+    },
+    "observedAt": "2026-11-18T11:05:26.987Z"
+  },
+  "publishedAt": "2026-11-18T11:05:27.004Z",
+  "ready": {
+    "status": 200,
+    "data": {
+      "status": "ready",
+      "environment": "test",
+      "node": "c2a-standby",
+      "nodeId": "B",
+      "epoch": "4",
+      "generation": "4",
+      "state": "STANDBY_ACTIVE",
+      "database": {
+        "databaseName": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+        "serverUuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+        "readOnly": false,
+        "superReadOnly": false,
+        "gate": {
+          "enabled": true,
+          "epoch": "4",
+          "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+          "schemaVersion": 2
+        }
+      },
+      "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8"
+    }
+  },
+  "serviceRestoredAt": "2026-11-18T11:05:27.021Z",
+  "staleSourceDenied": {
+    "status": 503,
+    "data": {
+      "success": false,
+      "code": "NODE_INACTIVE",
+      "message": "Hệ thống đang bảo trì. Vui lòng thử lại sau."
+    }
+  },
+  "finishedAt": "2026-11-18T11:05:38.449Z",
+  "result": "PASS"
+}

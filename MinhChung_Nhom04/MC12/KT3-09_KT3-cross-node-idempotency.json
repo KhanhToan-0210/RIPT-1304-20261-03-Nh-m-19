@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "time": "2026-11-18T11:27:57.553Z",
+  "originalNode": "B",
+  "replayedNode": "A",
+  "orderId": "acaf0cff-01cb-4894-b7ac-cc4f16a34129",
+  "headerReplayed": "true",
+  "before": "09deb29c5a5e1535fe96bc5b3e1a1a8c223ef99a762394486848a51c3a88487a",
+  "after": "09deb29c5a5e1535fe96bc5b3e1a1a8c223ef99a762394486848a51c3a88487a",
+  "counts": {
+    "products": 30,
+    "orders": 17,
+    "order_items": 18,
+    "runtime_write_receipts": 14
+  }
+}

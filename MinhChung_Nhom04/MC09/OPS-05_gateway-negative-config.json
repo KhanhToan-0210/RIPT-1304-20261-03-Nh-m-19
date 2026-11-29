@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "time": "2026-11-18T11:27:58.000Z",
+  "invalid": {
+    "status": 1,
+    "stderr": "nginx: [emerg] unknown directive \"unknown_directive_for_negative_test\" in /state/invalid-stage-test.conf:1\nnginx: configuration file /state/invalid-stage-test.conf test failed\n",
+    "previous": "/state/g5-90e64801f5ac87287ac0ffbef46b30b9b85d6a7b604a115847d5361bd4108d67.conf",
+    "current": "/state/g5-90e64801f5ac87287ac0ffbef46b30b9b85d6a7b604a115847d5361bd4108d67.conf"
+  },
+  "gatewayBefore": {
+    "status": 200,
+    "data": {
+      "target": "A",
+      "generation": "5",
+      "stage": "active",
+      "transitionId": null,
+      "epoch": "5",
+      "environment": "test",
+      "bundleId": "a2218d22c4eb65e564ccdcdcbd8c133afc919f8a4a634acdfaf84753f5f27e4f"
+    }
+  },
+  "gatewayAfter": {
+    "status": 200,
+    "data": {
+      "target": "A",
+      "generation": "5",
+      "stage": "active",
+      "transitionId": null,
+      "epoch": "5",
+      "environment": "test",
+      "bundleId": "a2218d22c4eb65e564ccdcdcbd8c133afc919f8a4a634acdfaf84753f5f27e4f"
+    }
+  }
+}

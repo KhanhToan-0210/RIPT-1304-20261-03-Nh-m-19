@@ -1,0 +1,537 @@
+
+> web-ban-hang@1.0.0 test
+> node --test --test-concurrency=1 test/*.test.js ../frontend/test/*.test.cjs
+
+TAP version 13
+# ◇ injected env (0) from .env
+# Subtest: malformed JSON returns a JSON 400 response
+ok 1 - malformed JSON returns a JSON 400 response
+  ---
+  duration_ms: 194.415667
+  ...
+# Subtest: unknown API routes return JSON 404
+ok 2 - unknown API routes return JSON 404
+  ---
+  duration_ms: 21.063889
+  ...
+# API error: ECONNREFUSED
+# Subtest: database failures return JSON 500 without private details
+ok 3 - database failures return JSON 500 without private details
+  ---
+  duration_ms: 21.2545
+  ...
+# Health check error: private SQL and connection details
+# Subtest: database failure keeps health at 503
+ok 4 - database failure keeps health at 503
+  ---
+  duration_ms: 24.90364
+  ...
+# Subtest: oversized API payload returns JSON 413
+ok 5 - oversized API payload returns JSON 413
+  ---
+  duration_ms: 18.032571
+  ...
+# Subtest: dump validation preserves raw UTF-8 bytes and checksum
+ok 6 - dump validation preserves raw UTF-8 bytes and checksum
+  ---
+  duration_ms: 5.825258
+  ...
+# Subtest: invalid dump is rejected before import e3b0c442
+ok 7 - invalid dump is rejected before import e3b0c442
+  ---
+  duration_ms: 0.663271
+  ...
+# Subtest: invalid dump is rejected before import c9979892
+ok 8 - invalid dump is rejected before import c9979892
+  ---
+  duration_ms: 0.200079
+  ...
+# Subtest: invalid dump is rejected before import b3d510ef
+ok 9 - invalid dump is rejected before import b3d510ef
+  ---
+  duration_ms: 0.207784
+  ...
+# Subtest: invalid dump is rejected before import eddf6863
+ok 10 - invalid dump is rejected before import eddf6863
+  ---
+  duration_ms: 0.365618
+  ...
+# Subtest: invalid dump is rejected before import 17db4fd3
+ok 11 - invalid dump is rejected before import 17db4fd3
+  ---
+  duration_ms: 0.479585
+  ...
+# Subtest: invalid dump is rejected before import 0ba5f46c
+ok 12 - invalid dump is rejected before import 0ba5f46c
+  ---
+  duration_ms: 0.471619
+  ...
+# Subtest: invalid dump is rejected before import 101a52c6
+ok 13 - invalid dump is rejected before import 101a52c6
+  ---
+  duration_ms: 0.14569
+  ...
+# Subtest: resource scope rejects demo targets before invoking Docker
+ok 14 - resource scope rejects demo targets before invoking Docker
+  ---
+  duration_ms: 1.505157
+  ...
+# Subtest: snapshot comparison catches row changes even when counts match
+ok 15 - snapshot comparison catches row changes even when counts match
+  ---
+  duration_ms: 0.815754
+  ...
+# Subtest: snapshot capture uses a read-only consistent transaction and hashes full rows
+ok 16 - snapshot capture uses a read-only consistent transaction and hashes full rows
+  ---
+  duration_ms: 3.157427
+  ...
+# Subtest: invalid source data aborts capture without publishing a verified snapshot
+ok 17 - invalid source data aborts capture without publishing a verified snapshot
+  ---
+  duration_ms: 3.906739
+  ...
+# Subtest: schema fingerprint uses structural metadata despite SHOW CREATE formatting differences
+ok 18 - schema fingerprint uses structural metadata despite SHOW CREATE formatting differences
+  ---
+  duration_ms: 1.001404
+  ...
+# Subtest: schema fingerprint detects a changed column type
+ok 19 - schema fingerprint detects a changed column type
+  ---
+  duration_ms: 2.094671
+  ...
+# Subtest: legacy PHA B configuration does not enable cluster foundation
+ok 20 - legacy PHA B configuration does not enable cluster foundation
+  ---
+  duration_ms: 2.722571
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"CLUSTER_MODE":""}
+ok 21 - partial or wrong C2 configuration remains enabled and closed {"CLUSTER_MODE":""}
+  ---
+  duration_ms: 0.302402
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"APP_ENV":"production"}
+ok 22 - partial or wrong C2 configuration remains enabled and closed {"APP_ENV":"production"}
+  ---
+  duration_ms: 0.191491
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"CLUSTER_NODE":"C"}
+ok 23 - partial or wrong C2 configuration remains enabled and closed {"CLUSTER_NODE":"C"}
+  ---
+  duration_ms: 0.112824
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"CLUSTER_NAMESPACE":"demo"}
+ok 24 - partial or wrong C2 configuration remains enabled and closed {"CLUSTER_NAMESPACE":"demo"}
+  ---
+  duration_ms: 0.110971
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"CONTROL_DB_PASSWORD":""}
+ok 25 - partial or wrong C2 configuration remains enabled and closed {"CONTROL_DB_PASSWORD":""}
+  ---
+  duration_ms: 0.254246
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"NODE_NAME":"test-primary"}
+ok 26 - partial or wrong C2 configuration remains enabled and closed {"NODE_NAME":"test-primary"}
+  ---
+  duration_ms: 0.157253
+  ...
+# Subtest: partial or wrong C2 configuration remains enabled and closed {"DB_NAME":"shoponline"}
+ok 27 - partial or wrong C2 configuration remains enabled and closed {"DB_NAME":"shoponline"}
+  ---
+  duration_ms: 0.208425
+  ...
+# Subtest: coordinator integer tokens retain precision
+ok 28 - coordinator integer tokens retain precision
+  ---
+  duration_ms: 0.91413
+  ...
+# Subtest: invalid coordinator state is rejected {"namespace":"demo"}
+ok 29 - invalid coordinator state is rejected {"namespace":"demo"}
+  ---
+  duration_ms: 0.990462
+  ...
+# Subtest: invalid coordinator state is rejected {"protocol":"unknown"}
+ok 30 - invalid coordinator state is rejected {"protocol":"unknown"}
+  ---
+  duration_ms: 0.237303
+  ...
+# Subtest: invalid coordinator state is rejected {"state":"UNKNOWN"}
+ok 31 - invalid coordinator state is rejected {"state":"UNKNOWN"}
+  ---
+  duration_ms: 0.227022
+  ...
+# Subtest: invalid coordinator state is rejected {"active_writer":"A"}
+ok 32 - invalid coordinator state is rejected {"active_writer":"A"}
+  ---
+  duration_ms: 0.334075
+  ...
+# Subtest: invalid coordinator state is rejected {"nodes":"{}"}
+ok 33 - invalid coordinator state is rejected {"nodes":"{}"}
+  ---
+  duration_ms: 0.226891
+  ...
+# Subtest: invalid coordinator state is rejected {"nodes":"{broken"}
+ok 34 - invalid coordinator state is rejected {"nodes":"{broken"}
+  ---
+  duration_ms: 0.173415
+  ...
+# Subtest: invalid coordinator state is rejected {}
+ok 35 - invalid coordinator state is rejected {}
+  ---
+  duration_ms: 0.298324
+  ...
+# Subtest: invalid coordinator state is rejected {"state":"PRIMARY_ACTIVE","active_writer":"A","epoch":"1","activation_complete":0}
+ok 36 - invalid coordinator state is rejected {"state":"PRIMARY_ACTIVE","active_writer":"A","epoch":"1","activation_complete":0}
+  ---
+  duration_ms: 0.200228
+  ...
+# Subtest: POST cannot reach a mutation handler in maintenance
+ok 37 - POST cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 1.762749
+  ...
+# Subtest: PUT cannot reach a mutation handler in maintenance
+ok 38 - PUT cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 0.304787
+  ...
+# Subtest: PATCH cannot reach a mutation handler in maintenance
+ok 39 - PATCH cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 1.237583
+  ...
+# Subtest: DELETE cannot reach a mutation handler in maintenance
+ok 40 - DELETE cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 0.232002
+  ...
+# Subtest: TRACE cannot reach a mutation handler in maintenance
+ok 41 - TRACE cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 0.188064
+  ...
+# Subtest: PROPFIND cannot reach a mutation handler in maintenance
+ok 42 - PROPFIND cannot reach a mutation handler in maintenance
+  ---
+  duration_ms: 0.379445
+  ...
+# Subtest: coordinator failures are sanitized and never reach the handler
+ok 43 - coordinator failures are sanitized and never reach the handler
+  ---
+  duration_ms: 1.189418
+  ...
+# Subtest: permission is fetched again on every mutation
+ok 44 - permission is fetched again on every mutation
+  ---
+  duration_ms: 0.62765
+  ...
+# Subtest: even an active state cannot enable C2a autocommit handlers
+ok 45 - even an active state cannot enable C2a autocommit handlers
+  ---
+  duration_ms: 0.739523
+  ...
+# Subtest: inactive node is denied independently of client headers
+ok 46 - inactive node is denied independently of client headers
+  ---
+  duration_ms: 0.525897
+  ...
+# Subtest: identity comes from the data pool and rejects the wrong database
+ok 47 - identity comes from the data pool and rejects the wrong database
+  ---
+  duration_ms: 2.347624
+  ...
+# Subtest: normal Express entry points guard every route before parsing or dispatch
+ok 48 - normal Express entry points guard every route before parsing or dispatch
+  ---
+  duration_ms: 205.30006
+  ...
+# Subtest: metadata update preserves stock changed by a concurrent order
+ok 49 - metadata update preserves stock changed by a concurrent order
+  ---
+  duration_ms: 4.511674
+  ...
+# Subtest: stock adjustment requires the value read by the caller
+ok 50 - stock adjustment requires the value read by the caller
+  ---
+  duration_ms: 1.935313
+  ...
+# Subtest: stale expectedStock returns 409 after the atomic update fails
+ok 51 - stale expectedStock returns 409 after the atomic update fails
+  ---
+  duration_ms: 3.459237
+  ...
+# Subtest: invalid expectedStock null is rejected
+ok 52 - invalid expectedStock null is rejected
+  ---
+  duration_ms: 2.284359
+  ...
+# Subtest: invalid expectedStock -1 is rejected
+ok 53 - invalid expectedStock -1 is rejected
+  ---
+  duration_ms: 1.299618
+  ...
+# Subtest: invalid expectedStock 1.5 is rejected
+ok 54 - invalid expectedStock 1.5 is rejected
+  ---
+  duration_ms: 1.122845
+  ...
+# Subtest: invalid expectedStock true is rejected
+ok 55 - invalid expectedStock true is rejected
+  ---
+  duration_ms: 1.823721
+  ...
+# Subtest: invalid expectedStock "5x" is rejected
+ok 56 - invalid expectedStock "5x" is rejected
+  ---
+  duration_ms: 1.762279
+  ...
+# Subtest: invalid expectedStock 2147483648 is rejected
+ok 57 - invalid expectedStock 2147483648 is rejected
+  ---
+  duration_ms: 3.105684
+  ...
+# Subtest: invalid expectedStock [5] is rejected
+ok 58 - invalid expectedStock [5] is rejected
+  ---
+  duration_ms: 1.772459
+  ...
+# Subtest: invalid expectedStock {} is rejected
+ok 59 - invalid expectedStock {} is rejected
+  ---
+  duration_ms: 1.556479
+  ...
+# Subtest: database failures reach the JSON error middleware
+ok 60 - database failures reach the JSON error middleware
+  ---
+  duration_ms: 2.468245
+  ...
+# Subtest: payload hashes preserve object order independence and bind method/path/content
+ok 61 - payload hashes preserve object order independence and bind method/path/content
+  ---
+  duration_ms: 2.916888
+  ...
+# Subtest: writer admission requires the complete actual identity and epoch
+ok 62 - writer admission requires the complete actual identity and epoch
+  ---
+  duration_ms: 1.058197
+  ...
+# Subtest: controller transactions share the outer connection without early commit/release
+ok 63 - controller transactions share the outer connection without early commit/release
+  ---
+  duration_ms: 5.912903
+  ...
+# Subtest: a connection arriving after admission timeout is released without SQL
+ok 64 - a connection arriving after admission timeout is released without SQL
+  ---
+  duration_ms: 55.68804
+  ...
+# Subtest: controller SQL cannot escape after response finalization or outer commit
+ok 65 - controller SQL cannot escape after response finalization or outer commit
+  ---
+  duration_ms: 0.618711
+  ...
+# Subtest: response succeeds only after outer receipt/data commit
+ok 66 - response succeeds only after outer receipt/data commit
+  ---
+  duration_ms: 102.119939
+  ...
+# Subtest: lost commit ACK reports UNKNOWN without a false success
+ok 67 - lost commit ACK reports UNKNOWN without a false success
+  ---
+  duration_ms: 13.066962
+  ...
+# Subtest: same key returns the committed outcome before controller DML
+ok 68 - same key returns the committed outcome before controller DML
+  ---
+  duration_ms: 16.764575
+  ...
+# Subtest: same key with a different payload returns 409
+ok 69 - same key with a different payload returns 409
+  ---
+  duration_ms: 12.022178
+  ...
+# Subtest: gateway configs have one selected node and disable upstream retry
+ok 70 - gateway configs have one selected node and disable upstream retry
+  ---
+  duration_ms: 1.420278
+  ...
+# Subtest: editing captures expectedStock when the form opens
+ok 71 - editing captures expectedStock when the form opens
+  ---
+  duration_ms: 6.487748
+  ...
+# Subtest: admin preview rejects active image schemes
+ok 72 - admin preview rejects active image schemes
+  ---
+  duration_ms: 1.91351
+  ...
+# Subtest: network/UNKNOWN outcomes retain the key and a retry reuses it
+ok 73 - network/UNKNOWN outcomes retain the key and a retry reuses it
+  ---
+  duration_ms: 46.53766
+  ...
+# Subtest: changing an unresolved payload is blocked before sending
+ok 74 - changing an unresolved payload is blocked before sending
+  ---
+  duration_ms: 3.456192
+  ...
+# Subtest: known maintenance refusal clears pending so the user can edit
+ok 75 - known maintenance refusal clears pending so the user can edit
+  ---
+  duration_ms: 2.551891
+  ...
+# Subtest: invalid stored cart {invalid recovers
+ok 76 - invalid stored cart {invalid recovers
+  ---
+  duration_ms: 54.126249
+  ...
+# Subtest: invalid stored cart null recovers
+ok 77 - invalid stored cart null recovers
+  ---
+  duration_ms: 1.750776
+  ...
+# Subtest: invalid stored cart {} recovers
+ok 78 - invalid stored cart {} recovers
+  ---
+  duration_ms: 2.306803
+  ...
+# Subtest: invalid stored cart false recovers
+ok 79 - invalid stored cart false recovers
+  ---
+  duration_ms: 1.749343
+  ...
+# Subtest: legacy numeric strings and duplicate items normalize safely
+ok 80 - legacy numeric strings and duplicate items normalize safely
+  ---
+  duration_ms: 1.704795
+  ...
+# Subtest: addToCart rejects quantity -2
+ok 81 - addToCart rejects quantity -2
+  ---
+  duration_ms: 1.369627
+  ...
+# Subtest: addToCart rejects quantity 0
+ok 82 - addToCart rejects quantity 0
+  ---
+  duration_ms: 0.936564
+  ...
+# Subtest: addToCart rejects quantity 1.5
+ok 83 - addToCart rejects quantity 1.5
+  ---
+  duration_ms: 2.536881
+  ...
+# Subtest: addToCart rejects quantity true
+ok 84 - addToCart rejects quantity true
+  ---
+  duration_ms: 1.179107
+  ...
+# Subtest: addToCart rejects quantity null
+ok 85 - addToCart rejects quantity null
+  ---
+  duration_ms: 1.248496
+  ...
+# Subtest: addToCart rejects quantity ""
+ok 86 - addToCart rejects quantity ""
+  ---
+  duration_ms: 0.962646
+  ...
+# Subtest: addToCart rejects quantity "1x"
+ok 87 - addToCart rejects quantity "1x"
+  ---
+  duration_ms: 0.870272
+  ...
+# Subtest: addToCart rejects quantity "1e2"
+ok 88 - addToCart rejects quantity "1e2"
+  ---
+  duration_ms: 0.88412
+  ...
+# Subtest: addToCart rejects quantity 2147483648
+ok 89 - addToCart rejects quantity 2147483648
+  ---
+  duration_ms: 1.164429
+  ...
+# Subtest: cart checks stock and handles numeric quantities from old storage
+ok 90 - cart checks stock and handles numeric quantities from old storage
+  ---
+  duration_ms: 1.594024
+  ...
+# Subtest: storage failures do not report an item as added
+ok 91 - storage failures do not report an item as added
+  ---
+  duration_ms: 1.199679
+  ...
+# Subtest: cart escapes stored names and rejects active image schemes
+ok 92 - cart escapes stored names and rejects active image schemes
+  ---
+  duration_ms: 3.247366
+  ...
+# Subtest: checkout sends selected IDs/quantities, prevents duplicate submit and preserves other-tab additions
+ok 93 - checkout sends selected IDs/quantities, prevents duplicate submit and preserves other-tab additions
+  ---
+  duration_ms: 8.009719
+  ...
+# Subtest: checkout failure keeps cart and permits retry
+ok 94 - checkout failure keeps cart and permits retry
+  ---
+  duration_ms: 3.77138
+  ...
+# Error: HTTP 503
+#     at Object.loadProducts (main.js:8:24)
+#     at async TestContext.<anonymous> (/app/frontend/test/main.test.cjs:40:5)
+#     at async Test.run (node:internal/test_runner/test:797:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+# Subtest: catalog and modal escape API data and reject injected IDs and image schemes
+ok 95 - catalog and modal escape API data and reject injected IDs and image schemes
+  ---
+  duration_ms: 27.043957
+  ...
+# Subtest: detail form rejects quantity "-1"
+ok 96 - detail form rejects quantity "-1"
+  ---
+  duration_ms: 1.676058
+  ...
+# Subtest: detail form rejects quantity "0"
+ok 97 - detail form rejects quantity "0"
+  ---
+  duration_ms: 2.91355
+  ...
+# Subtest: detail form rejects quantity "1.5"
+ok 98 - detail form rejects quantity "1.5"
+  ---
+  duration_ms: 1.248145
+  ...
+# Subtest: detail form rejects quantity "1x"
+ok 99 - detail form rejects quantity "1x"
+  ---
+  duration_ms: 1.194819
+  ...
+# Subtest: detail form rejects quantity ""
+ok 100 - detail form rejects quantity ""
+  ---
+  duration_ms: 1.10495
+  ...
+# Subtest: detail form rejects quantity "9999999999999999"
+ok 101 - detail form rejects quantity "9999999999999999"
+  ---
+  duration_ms: 2.115642
+  ...
+# Subtest: detail form adds a valid quantity through the normal entry point
+ok 102 - detail form adds a valid quantity through the normal entry point
+  ---
+  duration_ms: 4.554869
+  ...
+# Subtest: failed catalog HTTP response shows a loading error
+ok 103 - failed catalog HTTP response shows a loading error
+  ---
+  duration_ms: 6.866201
+  ...
+1..103
+# tests 103
+# suites 0
+# pass 103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2900.65629

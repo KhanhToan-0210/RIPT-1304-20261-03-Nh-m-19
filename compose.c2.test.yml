@@ -42,7 +42,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${C2A_CONTROL_ROOT_PASSWORD:?Run bootstrap-c2a.cjs first}
       MYSQL_DATABASE: shoponline_control_c2a
     command: ["--innodb-flush-log-at-trx-commit=1", "--sync-binlog=1"]
-    ports: ["127.0.0.1:18106:3306"]
+    ports: ["127.0.0.1:19106:3306"]
     volumes:
       - control_data:/var/lib/mysql
       - ./database/control-schema.sql:/docker-entrypoint-initdb.d/01-control.sql:ro
@@ -71,7 +71,7 @@ services:
       DB_PASSWORD: ${C2A_PRIMARY_READER_PASSWORD:?Run bootstrap-c2a.cjs first}
       CONTROL_DB_USER: c2a_control_a
       CONTROL_DB_PASSWORD: ${C2A_CONTROL_A_PASSWORD:?Run bootstrap-c2a.cjs first}
-    ports: ["127.0.0.1:18100:3000"]
+    ports: ["127.0.0.1:19100:3000"]
     depends_on:
       primary-db: {condition: service_healthy}
       control-db: {condition: service_healthy}
@@ -88,7 +88,7 @@ services:
       DB_PASSWORD: ${C2A_STANDBY_READER_PASSWORD:?Run bootstrap-c2a.cjs first}
       CONTROL_DB_USER: c2a_control_b
       CONTROL_DB_PASSWORD: ${C2A_CONTROL_B_PASSWORD:?Run bootstrap-c2a.cjs first}
-    ports: ["127.0.0.1:18101:3000"]
+    ports: ["127.0.0.1:19101:3000"]
     depends_on:
       standby-db: {condition: service_healthy}
       control-db: {condition: service_healthy}
@@ -104,7 +104,7 @@ services:
       CONTROL_DB_NAME: shoponline_control_c2a
       CONTROL_DB_USER: c2_gateway_reader
       CONTROL_DB_PASSWORD: ${C2_GATEWAY_PASSWORD:-unconfigured}
-    ports: ["127.0.0.1:18080:8080"]
+    ports: ["127.0.0.1:19080:8080"]
     volumes:
       - gateway_config:/state
       - ./database:/app/database:ro

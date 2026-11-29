@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "time": "2026-11-18T11:38:15.152Z",
+  "denied": [
+    {
+      "route": "/api/orders",
+      "method": "POST",
+      "status": 503,
+      "code": "NODE_INACTIVE"
+    },
+    {
+      "route": "/api/future-write",
+      "method": "POST",
+      "status": 503,
+      "code": "NODE_INACTIVE"
+    },
+    {
+      "route": "/api/products/33",
+      "method": "PUT",
+      "status": 503,
+      "code": "NODE_INACTIVE"
+    },
+    {
+      "route": "/api/products/33",
+      "method": "PATCH",
+      "status": 503,
+      "code": "NODE_INACTIVE"
+    },
+    {
+      "route": "/api/products/33",
+      "method": "DELETE",
+      "status": 503,
+      "code": "NODE_INACTIVE"
+    }
+  ],
+  "stale": {
+    "status": 503,
+    "data": {
+      "success": false,
+      "code": "STALE_GATEWAY_GENERATION",
+      "message": "Hệ thống đang bảo trì. Vui lòng thử lại sau."
+    }
+  },
+  "standbyBefore": "5553e9aa9f5099715d63c226ce1439636eec6d76970fb192c15937fb34465534",
+  "standbyAfter": "5553e9aa9f5099715d63c226ce1439636eec6d76970fb192c15937fb34465534"
+}

@@ -1,0 +1,13 @@
+flowchart TB
+  client[Browser / TEST client] --> gateway[Nginx Gateway 127.0.0.1:18080]
+  subgraph host[One Docker host - TEST shoponline-c2a-20261118]
+    gateway -->|one selected upstream| A[Primary web A :18100]
+    gateway -.->|inactive after failback| B[Standby web B :18101]
+    gateway --> control[Control DB]
+    A --> control
+    B --> control
+    A --> dba[MySQL A - writer epoch 5]
+    B --> dbb[MySQL B - fenced, read only]
+    dba -.->|verified snapshot to NEW DB| dbb
+    dbb -.->|failback snapshot to NEW DB| dba
+  end

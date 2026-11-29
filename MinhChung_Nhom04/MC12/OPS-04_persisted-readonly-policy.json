@@ -1,0 +1,7 @@
+{
+  "time": "2026-11-18T11:32:02.624Z",
+  "persisted": {
+    "A": "read_only\tON\nsuper_read_only\tON",
+    "B": "read_only\tON\nsuper_read_only\tON"
+  }
+}

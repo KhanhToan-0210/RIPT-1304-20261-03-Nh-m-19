@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "derivedFrom": "KT3-drain-locks.json",
+  "transactionId": "2420",
+  "sharedGateAndProductSameTransaction": true,
+  "exclusiveGateWaitObserved": true,
+  "newAdmission": {
+    "status": 503,
+    "data": {
+      "success": false,
+      "code": "MAINTENANCE",
+      "message": "Hệ thống đang bảo trì. Vui lòng thử lại sau."
+    }
+  },
+  "drainOrderId": "a569f29e-7aac-43a5-91d3-1c346e83a3b1"
+}

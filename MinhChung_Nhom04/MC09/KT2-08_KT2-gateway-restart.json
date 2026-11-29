@@ -1,0 +1,49 @@
+{
+  "result": "PASS",
+  "time": "2026-11-18T11:08:55.788Z",
+  "beforeRoute": {
+    "status": 200,
+    "data": {
+      "target": "B",
+      "generation": "4",
+      "stage": "active",
+      "transitionId": null,
+      "epoch": "4",
+      "environment": "test",
+      "bundleId": "10ec19f312e446a74d746270af4eaddbbd7b8db45cfdfbe510f83ee047a1d032"
+    }
+  },
+  "afterRoute": {
+    "route": {
+      "target": "B",
+      "generation": "4",
+      "stage": "active",
+      "transitionId": null,
+      "epoch": "4",
+      "environment": "test",
+      "bundleId": "10ec19f312e446a74d746270af4eaddbbd7b8db45cfdfbe510f83ee047a1d032"
+    },
+    "ready": {
+      "status": "ready",
+      "environment": "test",
+      "node": "c2a-standby",
+      "nodeId": "B",
+      "epoch": "4",
+      "generation": "4",
+      "state": "STANDBY_ACTIVE",
+      "database": {
+        "databaseName": "shoponline_check_c2a_b_r_1794999909587_9e1bb6",
+        "serverUuid": "f59fb9a1-e331-11f1-a661-160a831b4c33",
+        "readOnly": false,
+        "superReadOnly": false,
+        "gate": {
+          "enabled": true,
+          "epoch": "4",
+          "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8",
+          "schemaVersion": 2
+        }
+      },
+      "manifestId": "snapshot-4d540f89-a86d-41ba-9e1f-16fdd302fab8"
+    }
+  }
+}
